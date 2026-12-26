@@ -1,0 +1,9 @@
+What the MIT licence in LICENSE covers: the code, the Blender scripts, the ten words
+and the 3D models (rally.glb, buggy.glb, truck_rival.glb) made by AIUNIQreate.
+It does not cover the AIUNIQreate name or logo.
+
+Third-party parts, under their own terms:
+- three.js, MIT licence, https://github.com/mrdoob/three.js (loaded from a CDN, not included)
+- meshoptimizer, copyright Arseny Kapoulkine, MIT licence, see meshopt_LICENSE.txt
+- Rocks, ground, metal and sky from Poly Haven, CC0, https://polyhaven.com
+  (downloaded by get_assets.py, not included)
