@@ -1,6 +1,6 @@
 ---
 name: make-3d-look-real-v2
-description: Turn a plain three.js scene or vehicle model into a realistic one with a single call - scanned CC0 rock and ground, a real sky with a matching sun, automatic paint, rust, rubber and dust on the user's model, a volcano with real smoke, drift, tyre marks, motion blur and a film grade. Use when a 3D scene, browser game or model looks flat, plastic or like a toy, or the user asks to "make it realistic".
+description: Put a car, truck or other vehicle model into a ready-made volcano or desert canyon world with one three.js call - scanned CC0 rock and ground, a real sky with a matching sun, automatic paint, rust, rubber and dust on the vehicle, volcano smoke, drift, tyre marks, motion blur and a film grade - for rendering video and pictures. Use when the user wants a vehicle in a volcano, lava, canyon, desert or off-road rally scene. Not for general "make it realistic" requests, scenes without a vehicle, snow, or games that must run live.
 license: MIT
 ---
 
@@ -16,8 +16,11 @@ Scanned surfaces carry most of the realism, so they come first. Lighting comes s
    const real = await makeReal({ renderer, scene, camera, hero, assets: 'assets', world: 'volcano' });
    real.frame(seconds);   // instead of renderer.render()
    ```
+   No page yet? Copy `scripts/page.html` in as `index.html` and save the model as `hero.glb`. If you use your own page, give it the same `window.make`, `window.shot` and `window.ready` as that file, because step 5 needs them.
 4. Prepare the hero: 1 unit = 1 metre, wheels on y = 0, facing -Z. Name wheel groups `wheel_*` (front ones `wheel_f*`, so they steer). Name materials for what they are: `paint`, `rubber`, `metal`, `chrome`, `glass`, `lamp_red`, `canvas`. The name picks the finish. No UVs needed.
-5. Take a full-size picture with `node scripts/shot.mjs <project> out.jpg 11` and look at it. Check the first and the last second of a clip too.
+5. Run `npm i playwright` once in the project folder and stay in that folder. Take a full-size picture with `node <this skill>/scripts/shot.mjs . out.jpg 11` and look at it. Check the first and the last second of a clip too.
+
+For a scene that must run live, or has no vehicle, use `make-3d-look-real` instead if it is installed.
 
 Do not retune the look first. If something is wrong it is nearly always the scale, the facing, a material with no meaningful name, or a hero made of plain boxes.
 

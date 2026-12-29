@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf8><title>My vehicle · make-3d-look-real-v2</title><body style="margin:0;background:#111;overflow:hidden">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<!-- Starter page. Save as index.html next to real.js, meshopt_simplifier.js, assets/ and your hero.glb. scripts/shot.mjs can photograph it as it is. -->
+<script type=module>
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {makeReal} from './real.js';
+const load=async f=>(await new GLTFLoader().loadAsync(f)).scene;
+async function make(W,H,ratio=1,opt={}){
+  const renderer=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(ratio);renderer.setSize(W,H);document.body.appendChild(renderer.domElement);
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(52,W/H,.1,2500);
+  const real=await makeReal({renderer,scene,camera,world:'volcano',assets:'assets',
+    hero:await load('hero.glb'),wheelRadius:.37,   // your model and its wheel size in metres
+    ...opt});
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  window.shot=t=>{real.frame(t);x.drawImage(renderer.domElement,0,0,W,H);return c.toDataURL('image/jpeg',.95).split(',')[1];};
+  return real;
+}
+window.make=async(...a)=>{await make(...a);return true;};window.ready=1;
+// opened by hand: play it. scripts/shot.mjs adds #shot and drives it itself
+if(location.hash!=='#shot'){const real=await make(innerWidth,innerHeight,.75);const s=performance.now();(function go(){real.frame(9+(performance.now()-s)/1000%25);requestAnimationFrame(go);})();}
+</script>
