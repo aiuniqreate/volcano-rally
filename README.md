@@ -7,7 +7,7 @@
 <p align="center">
 <a href="#install-the-skill"><b>Install the skill</b></a> &nbsp;·&nbsp;
 <a href="#the-ten-words"><b>See the ten words</b></a> &nbsp;·&nbsp;
-<a href="https://aiuniqreate.github.io/#brief"><b>Start a project with me</b></a>
+<a href="https://aiuniqreate.github.io/"><b>Start a project with me</b></a>
 </p>
 
 <p align="center"><img src="media/volcano-rally.webp" width="100%" alt="Moving clip: the car swings from one side to the other in a drift, with the volcano smoking ahead"></p>
@@ -118,7 +118,7 @@ New ones appear first on [Instagram @aiuniqreate](https://instagram.com/aiuniqre
 
 I'm Nasim, founder of AIUNIQreate. I build launch reels, playable 3D demos and custom Claude skills for brands and teams.
 
-### [Start your project →](https://aiuniqreate.github.io/#brief)
+### [Start your project →](https://aiuniqreate.github.io/)
 
 ## Licence
 
